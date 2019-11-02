@@ -5,4 +5,8 @@ export const theme = {
     text: '#1c1e21',
     background: '#ffffff',
   },
+  fonts: {
+    main: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto',
+  },
 };
+
