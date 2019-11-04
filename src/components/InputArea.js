@@ -12,9 +12,17 @@ const Input = styled.input\`
 
 const InputArea = ({ onSend }) => {
   const [message, setMessage] = useState('');
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter' && message.trim()) {
+      onSend(message);
+      setMessage('');
+    }
+  };
+
   return (
     <Container>
-      <Input value={message} onChange={e => setMessage(e.target.value)} />
+      <Input value={message} onChange={e => setMessage(e.target.value)}
+        onKeyPress={handleKeyPress} />
       <button onClick={() => {
         if (message.trim()) {
           onSend(message);
