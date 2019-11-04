@@ -10,11 +10,12 @@ const Input = styled.input\`
   padding: 10px;
 \`;
 
-const InputArea = () => {
+const InputArea = ({ onSend }) => {
   const [message, setMessage] = useState('');
   return (
     <Container>
       <Input value={message} onChange={e => setMessage(e.target.value)} />
+      <button onClick={() => onSend(message)}>Send</button>
     </Container>
   );
 };
