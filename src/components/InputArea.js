@@ -15,7 +15,12 @@ const InputArea = ({ onSend }) => {
   return (
     <Container>
       <Input value={message} onChange={e => setMessage(e.target.value)} />
-      <button onClick={() => onSend(message)}>Send</button>
+      <button onClick={() => {
+        if (message.trim()) {
+          onSend(message);
+          setMessage('');
+        }
+      }}>Send</button>
     </Container>
   );
 };
