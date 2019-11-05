@@ -12,6 +12,7 @@ const Input = styled.input\`
 
 const InputArea = ({ onSend }) => {
   const [message, setMessage] = useState('');
+  const [showEmoji, setShowEmoji] = useState(false);
   const handleKeyPress = (e) => {
     if (e.key === 'Enter' && message.trim()) {
       onSend(message);
