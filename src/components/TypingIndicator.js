@@ -4,7 +4,7 @@ import styled from 'styled-components';
 const Container = styled.div\`
   padding: 10px;
   color: \${props => props.theme.colors.textLight};
-  font-size: 14px;
+  font-size: 12px;
 \`;
 
 const TypingIndicator = ({ users }) => {
@@ -18,3 +18,5 @@ const TypingIndicator = ({ users }) => {
 };
 
 export default TypingIndicator;
+
+// Индикатор набора текста

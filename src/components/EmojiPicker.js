@@ -11,3 +11,4 @@ const EmojiPicker = ({ onSelect }) => {
 };
 
 export default EmojiPicker;
+

@@ -1,0 +1,39 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Стили для прелоадера */
+
+.fade-enter { opacity: 0; }
+.scroll-smooth { scroll-behavior: smooth; }
+/* Адаптивные стили */
+@media (max-width: 768px) { .container { padding: 12px; } }
+.no-select { user-select: none; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pointer { cursor: pointer; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.visually-hidden { position: absolute; left: -10000px; width: 1px; height: 1px; }
+.text-center { text-align: center; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.mt-1 { margin-top: 4px; }
+.mb-1 { margin-bottom: 4px; }
+.p-1 { padding: 4px; }
+.rounded { border-radius: 4px; }
+.shadow { box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.transition { transition: all 0.3s ease; }

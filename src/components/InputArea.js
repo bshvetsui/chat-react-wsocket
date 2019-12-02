@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 
 const Container = styled.div\`
-  padding: 15px 20px;
+  padding: 18px 20px;
 \`;
 
 const Input = styled.input\`
