@@ -1,9 +1,34 @@
 import { useHotkeys as useHotkeysLib } from 'react-hotkeys-hook';
 
-export const useHotkeys = (handlers) => {
-  // Ctrl+Enter для отправки
-  useHotkeysLib('ctrl+enter', handlers.onSend);
+export const useHotkeys = (handlers = {}) => {
+  useHotkeysLib(
+    'ctrl+enter',
+    event => handlers.onSend && handlers.onSend(event),
+    {
+      enableOnFormTags: ['input', 'textarea'],
+      enabled: Boolean(handlers.onSend),
+    }
+  );
 
-  // Esc для закрытия модалов
-  useHotkeysLib('escape', handlers.onClose);
+  useHotkeysLib(
+    'escape',
+    event => handlers.onClose && handlers.onClose(event),
+    {
+      enabled: Boolean(handlers.onClose),
+    }
+  );
+
+  useHotkeysLib(
+    'ctrl+e',
+    event => {
+      event.preventDefault();
+      if (handlers.onToggleEmoji) {
+        handlers.onToggleEmoji();
+      }
+    },
+    {
+      enableOnFormTags: ['input', 'textarea'],
+      enabled: Boolean(handlers.onToggleEmoji),
+    }
+  );
 };

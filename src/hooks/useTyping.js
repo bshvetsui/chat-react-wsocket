@@ -1,27 +1,37 @@
 import { useState, useEffect } from 'react';
 
-export const useTyping = (socket) => {
+const START_EVENTS = ['user-typing', 'typing:start'];
+const STOP_EVENTS = ['user-stopped-typing', 'typing:stop'];
+
+export const useTyping = socket => {
   const [typingUsers, setTypingUsers] = useState([]);
 
   useEffect(() => {
-    if (!socket) return;
+    if (!socket) {
+      setTypingUsers([]);
+      return;
+    }
 
-    socket.on('user-typing', (user) => {
-      setTypingUsers(prev => {
-        if (!prev.includes(user)) {
-          return [...prev, user];
-        }
-        return prev;
-      });
-    });
+    const handleStart = payload => {
+      const user = typeof payload === 'string' ? payload : payload?.user;
+      if (!user) return;
 
-    socket.on('user-stopped-typing', (user) => {
-      setTypingUsers(prev => prev.filter(u => u !== user));
-    });
+      setTypingUsers(prev => (prev.includes(user) ? prev : [...prev, user]));
+    };
+
+    const handleStop = payload => {
+      const user = typeof payload === 'string' ? payload : payload?.user;
+      if (!user) return;
+
+      setTypingUsers(prev => prev.filter(name => name !== user));
+    };
+
+    START_EVENTS.forEach(event => socket.on(event, handleStart));
+    STOP_EVENTS.forEach(event => socket.on(event, handleStop));
 
     return () => {
-      socket.off('user-typing');
-      socket.off('user-stopped-typing');
+      START_EVENTS.forEach(event => socket.off(event, handleStart));
+      STOP_EVENTS.forEach(event => socket.off(event, handleStop));
     };
   }, [socket]);
 
